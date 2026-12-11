@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-035434-DF2F-BezoutFormulaForTheInverseOfAUnimodularHankelMatrix",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let $R$ be a commutative ring, $g:\\mathbb N\\to R$, and $\\mathcal L$ the linear functional on $R[x]$ with $\\mathcal L(x^v)=g_v$, so $\\mathcal L(p\\,x^v)=\\sum_i p_ig_{i+v}$. Let $H=(g_{i+k})_{0\\le i,k<N}$ with $\\det H=1$. Let $c,d\\in R[x]$ with $c$ monic of degree $N$, $\\deg d<N$, $\\mathcal L(cx^v)=0$ for $v<N$, and $\\mathcal L(dx^v)=-\\mathbf 1_{v=N-1}$ for $v<N$. Extending coefficients by zero, for all $0\\le i,k<N$: $(H^{-1})_{ik}=-\\sum_{v=0}^{k}(c_{i+k+1-v}d_v-d_{i+k+1-v}c_v)$.",
+          "title": "Bezout formula for the inverse of a unimodular Hankel matrix",
+          "value": "It expresses every entry of the inverse Hankel matrix through the two normal polynomials, so that the complementary minor in Jacobi's identity involves only endpoint coefficients of these polynomials. This is the fixed-size reduction behind the main theorem.\n\nOne forms the Bezout polynomial in two variables, obtained by taking the monic polynomial at the first variable times the lower-degree polynomial at the second variable, subtracting the same product with the two variables exchanged, dividing by the first variable minus the second variable and changing the sign, and uses the moment relations for these two polynomials to show that applying the linear functional in the appropriate variable to the Bezout polynomial reproduces the identity matrix, that is, the Bezout matrix multiplied by the Hankel matrix is the identity matrix. Comparing coefficients gives the displayed formula. The argument is independent of the ring."
+        },
+        "zh": {
+          "statement": "设 $R$ 为交换环，$g:\\mathbb N\\to R$，$\\mathcal L$ 为 $R[x]$ 上满足 $\\mathcal L(x^v)=g_v$ 的线性泛函，即 $\\mathcal L(p\\,x^v)=\\sum_i p_ig_{i+v}$。设 $H=(g_{i+k})_{0\\le i,k<N}$ 且 $\\det H=1$。设 $c,d\\in R[x]$，$c$ 为 $N$ 次首一多项式，$\\deg d<N$，且对 $v<N$ 有 $\\mathcal L(cx^v)=0$、$\\mathcal L(dx^v)=-\\mathbf 1_{v=N-1}$。系数在支撑之外取零，则对所有 $0\\le i,k<N$：$(H^{-1})_{ik}=-\\sum_{v=0}^{k}(c_{i+k+1-v}d_v-d_{i+k+1-v}c_v)$。",
+          "title": "酉模 Hankel 矩阵逆的 Bezout 公式",
+          "value": "它用两个正规多项式表示逆 Hankel 矩阵的每个元素，使 Jacobi 恒等式中的补子式只涉及这些多项式的端点系数。这是主定理背后的固定大小约化。\n\n构造两个变量的 Bezout 多项式：取首一多项式在第一个变量处的值与低次多项式在第二个变量处的值之积，减去交换两个变量后的同一乘积，再除以第一个变量减第二个变量所得之差，最后取相反数；利用这两个多项式的矩关系证明，对 Bezout 多项式的相应变量作用该线性泛函得到单位矩阵，即 Bezout 矩阵乘以 Hankel 矩阵等于单位矩阵。比较系数即得所述公式。该论证与环无关。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "Manuscript lines 240–246, 176–177",
+        "path": "README.md",
+        "prior_credit": "Proved by Haobo Ma and Wenlin Zhang (Lemma inverse in the paper); it is a Bezoutian/Christoffel–Darboux type formula.",
+        "revision": "94bc3c0bb566240d3a952f81d630abf0104866ed",
+        "sha256": "1d7bbda2a28002ccacea77b410e2a6a25a94ff907acb58bf31a5a2d6864fbe6a"
+      },
+      "state": "preparing",
+      "target_digest": "45863c4fa16d17dfbf155f3236d6893662c37cb73b9b6388c75d4f1b734bc803"
+    }
+  }
 }
