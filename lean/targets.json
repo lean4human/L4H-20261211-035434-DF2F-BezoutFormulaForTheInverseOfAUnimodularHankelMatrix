@@ -24,6 +24,30 @@
           "value": "它用两个正规多项式表示逆 Hankel 矩阵的每个元素，使 Jacobi 恒等式中的补子式只涉及这些多项式的端点系数。这是主定理背后的固定大小约化。\n\n构造两个变量的 Bezout 多项式：取首一多项式在第一个变量处的值与低次多项式在第二个变量处的值之积，减去交换两个变量后的同一乘积，再除以第一个变量减第二个变量所得之差，最后取相反数；利用这两个多项式的矩关系证明，对 Bezout 多项式的相应变量作用该线性泛函得到单位矩阵，即 Bezout 矩阵乘以 Hankel 矩阵等于单位矩阵。比较系数即得所述公式。该论证与环无关。"
         }
       },
+      "review": {
+        "boundary_cases": "$N=1$ is covered (the paper notes this). $N=0$ is vacuous (no entries). $v$ ranges over $0..k$ inclusive.",
+        "correspondence": {
+          "conclusion": "$(H^{-1})_{ik}=-\\sum_{v=0}^{k}(c_{i+k+1-v}d_v-d_{i+k+1-v}c_v)$ for all $0\\le i,k<N$.",
+          "correspondence": "The hypotheses match Lemma inverse exactly. They are det H = 1, c monic with natDegree N, d.degree < N, and both parts of (orth): `momentL g c v = 0` and `momentL g d v = if v = N-1 then -1 else 0` for v<N. Here `momentL g p v = sum_i p_i g_{i+v}` is L(p x^v) with L(x^v) = g_v. The conclusion gives `H⁻¹ i k` as minus the sum over v in range (k+1) of (c_{i+k+1-v} d_v - d_{i+k+1-v} c_v). The natural-number subtraction is never truncated because v <= k, and `Polynomial.coeff` supplies the extension by zero. Mathlib's inverse equals the true inverse when det = 1. I checked the sign on the case N=1, g0=1, c=x-g1, d=-1: both sides equal 1. Calling it a key lemma is right, since it drives the fixed-size reduction.",
+          "definitions": "$\\mathcal L$ is the linear functional on polynomials with $\\mathcal L(x^v)=g_v$, so $\\mathcal L(p\\,x^v)=\\sum_i p_i g_{i+v}$. $H=(g_{i+k})_{0\\le i,k<N}$. Coefficients $c_m,d_m$ are zero outside the support.",
+          "hypotheses": "$\\det H=1$; $c$ monic of degree $N$; $\\deg d<N$; $\\mathcal L(cx^v)=0$ for $v<N$; $\\mathcal L(dx^v)=-\\mathbf 1_{v=N-1}$ for $v<N$.",
+          "reviewer": "site-review-MkaAVbWheGuvxatkQ4UVCRCRPBbOdhx3l0RdT3p4b_w",
+          "scope": "Original curated target direct-b7803e1afcac29f9b2cf8594 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+          "source_statement": "Let $R$ be a commutative ring, $g:\\mathbb N\\to R$, and $\\mathcal L$ the linear functional on $R[x]$ with $\\mathcal L(x^v)=g_v$, so $\\mathcal L(p\\,x^v)=\\sum_i p_ig_{i+v}$. Let $H=(g_{i+k})_{0\\le i,k<N}$ with $\\det H=1$. Let $c,d\\in R[x]$ with $c$ monic of degree $N$, $\\deg d<N$, $\\mathcal L(cx^v)=0$ for $v<N$, and $\\mathcal L(dx^v)=-\\mathbf 1_{v=N-1}$ for $v<N$. Extending coefficients by zero, for all $0\\le i,k<N$: $(H^{-1})_{ik}=-\\sum_{v=0}^{k}(c_{i+k+1-v}d_v-d_{i+k+1-v}c_v)$."
+        },
+        "dependencies": "Only the moment relations (orth) and the Bezout polynomial $B(x,y)=-(c(x)d(y)-d(x)c(y))/(x-y)$.",
+        "domains": "$N\\in\\mathbb N$; $g:\\mathbb N\\to R$ for a commutative ring $R$ (the paper uses integer moments $g_s=f_{n+1+s}$; the proof is ring-independent); $c,d\\in R[x]$; $0\\le i,k<N$.",
+        "evidence": {
+          "audit_sha256": "a0c29ae2861438fca06d42bafa44ad81ffe0cdc226c2dfbf26d1aa1ee277d8aa",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2fb04c1c1462767a6c1570f8fbc7c385530bcf1dd805cd4bf660a839dc44d0a0"
+        },
+        "nonvacuity": "In the paper, for $p=K\\nu L$ the normal index $N=K\\rho$ gives $\\Delta_N^{(n+1)}=1$, $c=C_p$, $d=C_{p-1}$ satisfying (orth). Elementary instance: $N=1$, $g_0=1$, $c=x-g_1$, $d=-1$.",
+        "preparer": "site-publication-94bc3c0bb566240d3a952f81d630abf0104866ed",
+        "reviewer": "site-review-MkaAVbWheGuvxatkQ4UVCRCRPBbOdhx3l0RdT3p4b_w",
+        "source_sha256": "1d7bbda2a28002ccacea77b410e2a6a25a94ff907acb58bf31a5a2d6864fbe6a",
+        "target_digest": "45863c4fa16d17dfbf155f3236d6893662c37cb73b9b6388c75d4f1b734bc803"
+      },
       "source": {
         "authors": [
           "Haobo Ma",
@@ -35,7 +59,7 @@
         "revision": "94bc3c0bb566240d3a952f81d630abf0104866ed",
         "sha256": "1d7bbda2a28002ccacea77b410e2a6a25a94ff907acb58bf31a5a2d6864fbe6a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "45863c4fa16d17dfbf155f3236d6893662c37cb73b9b6388c75d4f1b734bc803"
     }
   }
