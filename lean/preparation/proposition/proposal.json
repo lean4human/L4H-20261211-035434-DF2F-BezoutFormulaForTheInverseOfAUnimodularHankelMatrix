@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $R$ be a commutative ring, $g:\\mathbb N\\to R$, and $\\mathcal L$ the linear functional on $R[x]$ with $\\mathcal L(x^v)=g_v$, so $\\mathcal L(p\\,x^v)=\\sum_i p_ig_{i+v}$. Let $H=(g_{i+k})_{0\\le i,k<N}$ with $\\det H=1$. Let $c,d\\in R[x]$ with $c$ monic of degree $N$, $\\deg d<N$, $\\mathcal L(cx^v)=0$ for $v<N$, and $\\mathcal L(dx^v)=-\\mathbf 1_{v=N-1}$ for $v<N$. Extending coefficients by zero, for all $0\\le i,k<N$: $(H^{-1})_{ik}=-\\sum_{v=0}^{k}(c_{i+k+1-v}d_v-d_{i+k+1-v}c_v)$.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\n/-- The linear functional $\\mathcal L(x^v)=g_v$ applied to $p(x)x^v$:\n$\\mathcal L(p\\,x^v)=\\sum_i p_i g_{i+v}$ (note.tex, §2). The sum is over all\ncoefficients of `p` (its support). -/\nnoncomputable def momentL {R : Type} [CommRing R] (g : ℕ → R) (p : Polynomial R) (v : ℕ) : R :=\n  p.sum fun i a => a * g (i + v)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (R : Type) [CommRing R] (N : ℕ) (g : ℕ → R) (c d : Polynomial R),\n    -- $H=(g_{i+k})_{i,k<N}$ has determinant 1\n    (Matrix.of fun i k : Fin N => g ((i : ℕ) + (k : ℕ))).det = 1 →\n    -- $c$ monic of degree $N$, $\\deg d < N$\n    c.Monic → c.natDegree = N → d.degree < (N : WithBot ℕ) →\n    -- (orth): $\\mathcal L(cx^v)=0$ and $\\mathcal L(dx^v)=-\\mathbf 1_{v=N-1}$ for $v<N$\n    (∀ v : ℕ, v < N → momentL g c v = 0) →\n    (∀ v : ℕ, v < N → momentL g d v = if v = N - 1 then -1 else 0) →\n    ∀ i k : Fin N,\n      (Matrix.of fun i k : Fin N => g ((i : ℕ) + (k : ℕ)))⁻¹ i k =\n        -∑ v ∈ Finset.range ((k : ℕ) + 1),\n          (c.coeff ((i : ℕ) + (k : ℕ) + 1 - v) * d.coeff v -\n            d.coeff ((i : ℕ) + (k : ℕ) + 1 - v) * c.coeff v)\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-94bc3c0bb566240d3a952f81d630abf0104866ed",
+  "reading": {
+    "en": {
+      "contribution": "One forms the Bezout polynomial in two variables, obtained by taking the monic polynomial at the first variable times the lower-degree polynomial at the second variable, subtracting the same product with the two variables exchanged, dividing by the first variable minus the second variable and changing the sign, and uses the moment relations for these two polynomials to show that applying the linear functional in the appropriate variable to the Bezout polynomial reproduces the identity matrix, that is, the Bezout matrix multiplied by the Hankel matrix is the identity matrix. Comparing coefficients gives the displayed formula. The argument is independent of the ring.",
+      "credit": "Proved by Haobo Ma and Wenlin Zhang (Lemma inverse in the paper); it is a Bezoutian/Christoffel–Darboux type formula.",
+      "motivation": "It expresses every entry of the inverse Hankel matrix through the two normal polynomials, so that the complementary minor in Jacobi's identity involves only endpoint coefficients of these polynomials. This is the fixed-size reduction behind the main theorem.",
+      "statement": "Let $R$ be a commutative ring, $g:\\mathbb N\\to R$, and $\\mathcal L$ the linear functional on $R[x]$ with $\\mathcal L(x^v)=g_v$, so $\\mathcal L(p\\,x^v)=\\sum_i p_ig_{i+v}$. Let $H=(g_{i+k})_{0\\le i,k<N}$ with $\\det H=1$. Let $c,d\\in R[x]$ with $c$ monic of degree $N$, $\\deg d<N$, $\\mathcal L(cx^v)=0$ for $v<N$, and $\\mathcal L(dx^v)=-\\mathbf 1_{v=N-1}$ for $v<N$. Extending coefficients by zero, for all $0\\le i,k<N$: $(H^{-1})_{ik}=-\\sum_{v=0}^{k}(c_{i+k+1-v}d_v-d_{i+k+1-v}c_v)$.",
+      "title": "Bezout formula for the inverse of a unimodular Hankel matrix"
+    },
+    "zh": {
+      "contribution": "构造两个变量的 Bezout 多项式：取首一多项式在第一个变量处的值与低次多项式在第二个变量处的值之积，减去交换两个变量后的同一乘积，再除以第一个变量减第二个变量所得之差，最后取相反数；利用这两个多项式的矩关系证明，对 Bezout 多项式的相应变量作用该线性泛函得到单位矩阵，即 Bezout 矩阵乘以 Hankel 矩阵等于单位矩阵。比较系数即得所述公式。该论证与环无关。",
+      "credit": "由 Haobo Ma 与 Wenlin Zhang 证明（文中的 Lemma inverse）；属于 Bezoutian/Christoffel–Darboux 型公式。",
+      "motivation": "它用两个正规多项式表示逆 Hankel 矩阵的每个元素，使 Jacobi 恒等式中的补子式只涉及这些多项式的端点系数。这是主定理背后的固定大小约化。",
+      "statement": "设 $R$ 为交换环，$g:\\mathbb N\\to R$，$\\mathcal L$ 为 $R[x]$ 上满足 $\\mathcal L(x^v)=g_v$ 的线性泛函，即 $\\mathcal L(p\\,x^v)=\\sum_i p_ig_{i+v}$。设 $H=(g_{i+k})_{0\\le i,k<N}$ 且 $\\det H=1$。设 $c,d\\in R[x]$，$c$ 为 $N$ 次首一多项式，$\\deg d<N$，且对 $v<N$ 有 $\\mathcal L(cx^v)=0$、$\\mathcal L(dx^v)=-\\mathbf 1_{v=N-1}$。系数在支撑之外取零，则对所有 $0\\le i,k<N$：$(H^{-1})_{ik}=-\\sum_{v=0}^{k}(c_{i+k+1-v}d_v-d_{i+k+1-v}c_v)$。",
+      "title": "酉模 Hankel 矩阵逆的 Bezout 公式"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-035434-DF2F-BezoutFormulaForTheInverseOfAUnimodularHankelMatrix",
+  "review_scope": {
+    "boundary_cases": "$N=1$ is covered (the paper notes this). $N=0$ is vacuous (no entries). $v$ ranges over $0..k$ inclusive.",
+    "correspondence": {
+      "conclusion": "$(H^{-1})_{ik}=-\\sum_{v=0}^{k}(c_{i+k+1-v}d_v-d_{i+k+1-v}c_v)$ for all $0\\le i,k<N$.",
+      "correspondence": "The hypotheses match Lemma inverse exactly. They are det H = 1, c monic with natDegree N, d.degree < N, and both parts of (orth): `momentL g c v = 0` and `momentL g d v = if v = N-1 then -1 else 0` for v<N. Here `momentL g p v = sum_i p_i g_{i+v}` is L(p x^v) with L(x^v) = g_v. The conclusion gives `H⁻¹ i k` as minus the sum over v in range (k+1) of (c_{i+k+1-v} d_v - d_{i+k+1-v} c_v). The natural-number subtraction is never truncated because v <= k, and `Polynomial.coeff` supplies the extension by zero. Mathlib's inverse equals the true inverse when det = 1. I checked the sign on the case N=1, g0=1, c=x-g1, d=-1: both sides equal 1. Calling it a key lemma is right, since it drives the fixed-size reduction.",
+      "definitions": "$\\mathcal L$ is the linear functional on polynomials with $\\mathcal L(x^v)=g_v$, so $\\mathcal L(p\\,x^v)=\\sum_i p_i g_{i+v}$. $H=(g_{i+k})_{0\\le i,k<N}$. Coefficients $c_m,d_m$ are zero outside the support.",
+      "hypotheses": "$\\det H=1$; $c$ monic of degree $N$; $\\deg d<N$; $\\mathcal L(cx^v)=0$ for $v<N$; $\\mathcal L(dx^v)=-\\mathbf 1_{v=N-1}$ for $v<N$.",
+      "reviewer": "site-review-MkaAVbWheGuvxatkQ4UVCRCRPBbOdhx3l0RdT3p4b_w",
+      "scope": "Original curated target direct-b7803e1afcac29f9b2cf8594 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "Let $R$ be a commutative ring, $g:\\mathbb N\\to R$, and $\\mathcal L$ the linear functional on $R[x]$ with $\\mathcal L(x^v)=g_v$, so $\\mathcal L(p\\,x^v)=\\sum_i p_ig_{i+v}$. Let $H=(g_{i+k})_{0\\le i,k<N}$ with $\\det H=1$. Let $c,d\\in R[x]$ with $c$ monic of degree $N$, $\\deg d<N$, $\\mathcal L(cx^v)=0$ for $v<N$, and $\\mathcal L(dx^v)=-\\mathbf 1_{v=N-1}$ for $v<N$. Extending coefficients by zero, for all $0\\le i,k<N$: $(H^{-1})_{ik}=-\\sum_{v=0}^{k}(c_{i+k+1-v}d_v-d_{i+k+1-v}c_v)$."
+    },
+    "dependencies": "Only the moment relations (orth) and the Bezout polynomial $B(x,y)=-(c(x)d(y)-d(x)c(y))/(x-y)$.",
+    "domains": "$N\\in\\mathbb N$; $g:\\mathbb N\\to R$ for a commutative ring $R$ (the paper uses integer moments $g_s=f_{n+1+s}$; the proof is ring-independent); $c,d\\in R[x]$; $0\\le i,k<N$.",
+    "nonvacuity": "In the paper, for $p=K\\nu L$ the normal index $N=K\\rho$ gives $\\Delta_N^{(n+1)}=1$, $c=C_p$, $d=C_{p-1}$ satisfying (orth). Elementary instance: $N=1$, $g_0=1$, $c=x-g_1$, $d=-1$.",
+    "preparer": "site-publication-94bc3c0bb566240d3a952f81d630abf0104866ed",
+    "reviewer": "site-review-MkaAVbWheGuvxatkQ4UVCRCRPBbOdhx3l0RdT3p4b_w",
+    "source_sha256": "1d7bbda2a28002ccacea77b410e2a6a25a94ff907acb58bf31a5a2d6864fbe6a",
+    "target_digest": "45863c4fa16d17dfbf155f3236d6893662c37cb73b9b6388c75d4f1b734bc803"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "Manuscript lines 240–246, 176–177",
+    "path": "README.md",
+    "prior_credit": "Proved by Haobo Ma and Wenlin Zhang (Lemma inverse in the paper); it is a Bezoutian/Christoffel–Darboux type formula.",
+    "revision": "94bc3c0bb566240d3a952f81d630abf0104866ed",
+    "sha256": "1d7bbda2a28002ccacea77b410e2a6a25a94ff907acb58bf31a5a2d6864fbe6a"
+  },
+  "source_digest": "1d7bbda2a28002ccacea77b410e2a6a25a94ff907acb58bf31a5a2d6864fbe6a",
+  "sources": {
+    "README.md": {
+      "sha256": "1d7bbda2a28002ccacea77b410e2a6a25a94ff907acb58bf31a5a2d6864fbe6a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The linear functional $\\mathcal L(x^v)=g_v$ applied to $p(x)x^v$:\n$\\mathcal L(p\\,x^v)=\\sum_i p_i g_{i+v}$ (note.tex, §2). The sum is over all\ncoefficients of `p` (its support). -/\nnoncomputable def momentL {R : Type} [CommRing R] (g : ℕ → R) (p : Polynomial R) (v : ℕ) : R :=\n  p.sum fun i a => a * g (i + v)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (R : Type) [CommRing R] (N : ℕ) (g : ℕ → R) (c d : Polynomial R),\n    -- $H=(g_{i+k})_{i,k<N}$ has determinant 1\n    (Matrix.of fun i k : Fin N => g ((i : ℕ) + (k : ℕ))).det = 1 →\n    -- $c$ monic of degree $N$, $\\deg d < N$\n    c.Monic → c.natDegree = N → d.degree < (N : WithBot ℕ) →\n    -- (orth): $\\mathcal L(cx^v)=0$ and $\\mathcal L(dx^v)=-\\mathbf 1_{v=N-1}$ for $v<N$\n    (∀ v : ℕ, v < N → momentL g c v = 0) →\n    (∀ v : ℕ, v < N → momentL g d v = if v = N - 1 then -1 else 0) →\n    ∀ i k : Fin N,\n      (Matrix.of fun i k : Fin N => g ((i : ℕ) + (k : ℕ)))⁻¹ i k =\n        -∑ v ∈ Finset.range ((k : ℕ) + 1),\n          (c.coeff ((i : ℕ) + (k : ℕ) + 1 - v) * d.coeff v -\n            d.coeff ((i : ℕ) + (k : ℕ) + 1 - v) * c.coeff v)\n",
+    "state": "preparing",
+    "target_digest": "45863c4fa16d17dfbf155f3236d6893662c37cb73b9b6388c75d4f1b734bc803"
+  },
+  "target_id": "proposition"
+}
